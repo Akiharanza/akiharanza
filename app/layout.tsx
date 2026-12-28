@@ -3,6 +3,9 @@ import Link from "next/link";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Menu } from "@/app/menu";
 import { site } from "@/lib/site";
+import "@fontsource/libre-baskerville/400.css";
+import "@fontsource/libre-baskerville/400-italic.css";
+import "@fontsource/libre-baskerville/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,18 +16,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB">
       <body>
-        <header className="border-b border-rule">
-          <div className="mx-auto max-w-2xl px-4 pt-10 text-center">
-            <Link href="/" className="font-serif text-4xl font-bold tracking-tight">
-              {site.title}
-            </Link>
-            <nav aria-label="Main" className="mt-4 flex justify-center gap-8 text-sm font-medium">
+        <div className="mx-auto max-w-[1120px] px-5">
+          <header className="border-b border-ink">
+            <nav aria-label="Main" className="flex gap-8 pt-2 text-[13px]">
               <Menu label="Projects" links={site.projects} />
               <Menu label="About" links={site.about} />
             </nav>
-          </div>
-        </header>
-        <main className="mx-auto max-w-2xl px-4 pb-16">{children}</main>
+            <div className="pt-16 pb-6 sm:pt-24">
+              <Link href="/" className="text-[clamp(2.75rem,12vw,82px)] leading-none font-bold tracking-[-0.02em] break-words">
+                {site.title}
+              </Link>
+            </div>
+          </header>
+          <main className="pb-16">{children}</main>
+        </div>
         <SpeedInsights />
       </body>
     </html>

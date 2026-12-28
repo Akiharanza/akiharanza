@@ -17,17 +17,15 @@ This repository is public, so never commit the connection string or a `.env` fil
 
 ## Writing an article
 
-In Neon, open **Tables → articles → Add record**. Paste into `content`, set `published_on` (or leave it for today) and save.
-
-Or in the SQL Editor. The `$$` marks mean apostrophes need no special treatment:
-
-```sql
-insert into articles (published_on, content) values ('2027-01-02', $$## My heading
-
-The first paragraph. It's fine to use apostrophes.$$);
-```
+Go to `/write` on your site and sign in. There you can write, preview, publish, edit and delete. An unfinished new article is kept in your browser until you publish it.
 
 Text is Markdown: `## Heading`, `**bold**`, `[link text](https://example.com)`, `- list item`. Plain text works too.
+
+## Turning on the write page
+
+1. Run `db/schema.sql` in the Neon SQL Editor (again, if you ran an earlier version).
+2. In Vercel, add `WRITE_PASSWORD`: at least 12 characters, one you don't use elsewhere.
+3. Redeploy.
 
 ## Changing the header
 
@@ -35,4 +33,4 @@ Projects and links are listed in `lib/site.ts`.
 
 ## Running it on your machine
 
-Put `DATABASE_URL=...` in `.env.local`, then `npm install` and `npm run dev`.
+Put `DATABASE_URL=...` and `WRITE_PASSWORD=...` in `.env.local`, then `npm install` and `npm run dev`.

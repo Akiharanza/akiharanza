@@ -31,10 +31,10 @@ export function Menu({ label, links }: { label: string; links: { name: string; u
         <span aria-hidden="true" className="text-xs">{open ? "▴" : "▾"}</span>
       </button>
       {open && (
-        <ul className="absolute left-1/2 z-10 min-w-52 -translate-x-1/2 rounded-md border border-rule bg-paper py-1 shadow-lg">
+        <ul className="absolute left-0 z-10 min-w-52 rounded-md border border-rule bg-paper py-1 shadow-lg">
           {links.map((link) => (
             <li key={link.url}>
-              <a href={link.url} onClick={() => setOpen(false)} className="block px-4 py-2 text-center whitespace-nowrap hover:bg-shade">
+              <a href={link.url} onClick={() => setOpen(false)} className="block px-4 py-2 whitespace-nowrap hover:bg-shade">
                 {link.name}
               </a>
             </li>
