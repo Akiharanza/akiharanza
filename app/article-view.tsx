@@ -1,23 +1,32 @@
 import Link from "next/link";
-import Markdown from "react-markdown";
-import remarkBreaks from "remark-breaks";
-import remarkGfm from "remark-gfm";
+import { ArticleBody } from "@/app/article-body";
 import type { Article } from "@/lib/articles";
 
 const format = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export function ArticleView({ article }: { article: Article }) {
+  const date = <time dateTime={article.date}>{format.format(new Date(article.date))}</time>;
   return (
-    <article className="border-b border-rule py-10 last:border-b-0">
-      <p className="mb-4 text-sm text-muted">
-        <Link href={`/articles/${article.id}`} className="hover:underline">
-          <time dateTime={article.date}>{format.format(new Date(article.date))}</time>
-        </Link>
-      </p>
-      {/* HTML typed into an article is shown as text, not run. */}
-      <div className="prose">
-        <Markdown remarkPlugins={[remarkGfm, remarkBreaks]}>{article.content}</Markdown>
+    <article className="border-b border-rule py-10 last:border-b-0 md:grid md:grid-cols-[250px_minmax(0,1fr)] md:gap-x-10 md:py-16">
+      {/* The column is as tall as the article, so the title can stay in view until the article ends. */}
+      <div>
+        <div className="mb-6 md:sticky md:top-8 md:mb-0">
+          {article.title && (
+            <>
+              <h2 className="text-[22px] leading-snug font-bold break-words">
+                <Link href={`/articles/${article.id}`}>{article.title}</Link>
+              </h2>
+              <hr className="my-4 w-5 border-rule" />
+            </>
+          )}
+          <p className="text-[13px]">
+            <Link href={`/articles/${article.id}`} className="hover:underline">
+              {date}
+            </Link>
+          </p>
+        </div>
       </div>
+      <ArticleBody content={article.content} />
     </article>
   );
 }
