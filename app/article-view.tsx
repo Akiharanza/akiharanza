@@ -13,14 +13,11 @@ export function ArticleView({ article }: { article: Article }) {
       <div>
         <div className="mb-6 md:sticky md:top-8 md:mb-0">
           {article.title && (
-            <>
               <h2 className="text-[22px] leading-snug font-bold break-words">
                 <Link href={`/articles/${article.id}`}>{article.title}</Link>
               </h2>
-              <hr className="my-2 w-5 border-rule" />
-            </>
           )}
-          <p className="text-[13px]">
+          <p className="mt-2 text-[13px] first:mt-0">
             <Link href={`/articles/${article.id}`} className="hover:underline">
               {date}
             </Link>{" "}

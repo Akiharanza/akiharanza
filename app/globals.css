@@ -15,7 +15,7 @@
   color-scheme: light;
 }
 
-/* Dark mode: chosen with the toggle, or from the device until you choose. */
+/* Dark mode: only when chosen with the toggle. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #15161a;
