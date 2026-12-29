@@ -17,7 +17,7 @@ export function ArticleView({ article }: { article: Article }) {
                 <Link href={`/articles/${article.id}`}>{article.title}</Link>
               </h2>
           )}
-          <p className="mt-2 text-[13px] first:mt-0">
+          <p className="text-[13px]">
             <Link href={`/articles/${article.id}`} className="hover:underline">
               {date}
             </Link>{" "}
