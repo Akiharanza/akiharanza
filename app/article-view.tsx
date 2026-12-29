@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArticleBody } from "@/app/article-body";
 import type { Article } from "@/lib/articles";
+import { site } from "@/lib/site";
 
 const format = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -16,13 +17,14 @@ export function ArticleView({ article }: { article: Article }) {
               <h2 className="text-[22px] leading-snug font-bold break-words">
                 <Link href={`/articles/${article.id}`}>{article.title}</Link>
               </h2>
-              <hr className="my-4 w-5 border-rule" />
+              <hr className="my-2 w-5 border-rule" />
             </>
           )}
           <p className="text-[13px]">
             <Link href={`/articles/${article.id}`} className="hover:underline">
               {date}
-            </Link>
+            </Link>{" "}
+            by {site.author}
           </p>
         </div>
       </div>

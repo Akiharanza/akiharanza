@@ -15,6 +15,17 @@
   color-scheme: light;
 }
 
+/* Dark mode: chosen with the toggle, or from the device until you choose. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #15161a;
+  --color-ink: #e8e8ea;
+  --color-muted: #a0a0a8;
+  --color-rule: #34353c;
+  --color-shade: #22232a;
+  --color-link: #9cc3e0;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);
