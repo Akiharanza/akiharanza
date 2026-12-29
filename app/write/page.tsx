@@ -12,12 +12,12 @@ export default async function WritePage({ searchParams }: { searchParams: Promis
   const { edit, error } = await searchParams;
 
   if (!isSetUp()) {
-    return <p className="py-10">Set WRITE_PASSWORD (at least 12 characters) in Vercel, then redeploy. See docs/SETUP.md.</p>;
+    return <p className="py-10 md:ml-[290px]">Set WRITE_PASSWORD (at least 12 characters) in Vercel, then redeploy. See docs/SETUP.md.</p>;
   }
 
   if (!(await isWriter())) {
     return (
-      <form action={login} className="flex max-w-xs flex-col gap-3 py-10">
+      <form action={login} className="flex max-w-xs flex-col gap-3 py-10 md:ml-[290px]">
         <label className="flex flex-col gap-1 text-sm">
           Password
           <input type="password" name="password" autoComplete="current-password" required className="rounded border border-rule px-3 py-2 text-base" />
@@ -39,7 +39,7 @@ export default async function WritePage({ searchParams }: { searchParams: Promis
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" }); // YYYY-MM-DD
 
   return (
-    <div className="max-w-3xl py-10">
+    <div className="max-w-3xl py-10 md:ml-[290px]">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">{editing ? "Edit Article" : "New Article"}</h1>
         <form action={logout}>

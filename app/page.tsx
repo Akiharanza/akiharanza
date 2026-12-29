@@ -6,6 +6,6 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const { articles, more } = await articlesFrom(0);
-  if (articles.length === 0) return <p className="py-10 text-center text-muted">Nothing written yet.</p>;
+  if (articles.length === 0) return <p className="py-10 text-muted md:pl-[290px]">Nothing written yet.</p>;
   return <ArticleList first={articles} hasMore={more} />;
 }
