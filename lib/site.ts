@@ -5,6 +5,7 @@ export const site = {
   projects: [
     { name: "Purely Entertainment", url: "https://purely-entertainment.vercel.app/" },
     { name: "F1 Simulations", url: "https://f1-simulations.vercel.app/" },
+    { name: "Prediction League", url: "https://prediction-league-rouge.vercel.app/" },
   ],
   about: [{ name: "LinkedIn", url: "https://www.linkedin.com/in/akiharanza/" }],
 };
