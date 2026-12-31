@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <div className="mx-auto max-w-[1120px] px-5">
+        <div className="mx-auto max-w-[1250px] px-5">
           {/* On wide screens the header lines up with the article text, leaving the titles on their own. */}
           <header className="md:pl-[290px]">
             <div className="border-b border-ink">
