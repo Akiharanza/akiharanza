@@ -26,9 +26,8 @@ export function Menu({ label, links }: { label: string; links: { name: string; u
 
   return (
     <div ref={box} className="relative">
-      <button ref={button} type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex items-center gap-1 py-3 hover:underline">
+      <button ref={button} type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="py-3 hover:underline">
         {label}
-        <span aria-hidden="true" className="text-xs">{open ? "▴" : "▾"}</span>
       </button>
       {open && (
         <ul className="absolute left-0 z-10 min-w-52 rounded-md border border-rule bg-paper py-1 shadow-lg">
