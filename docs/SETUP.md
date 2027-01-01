@@ -27,9 +27,26 @@ Text is Markdown: `## Heading`, `**bold**`, `[link text](https://example.com)`, 
 2. In Vercel, add `WRITE_PASSWORD`: at least 12 characters, one you don't use elsewhere.
 3. Redeploy.
 
-## Changing the header
+## Projects and About pages
 
-Projects and links are listed in `lib/site.ts`.
+Projects are listed in `lib/site.ts`, with their pictures in `app/projects/emblem.tsx`.
+
+### LinkedIn
+
+The About page uses LinkedIn's own profile badge, so it updates when your profile does. It needs your public profile to be visible (LinkedIn → your profile → **Public profile & URL**). Ad blockers can hide it; the plain link underneath always works.
+
+### Steam (games with every achievement)
+
+1. Sign in at https://steamcommunity.com/dev/apikey and create a key. For the domain name, use your site's address. Steam only gives keys to accounts that have spent a small amount on the store.
+2. Find your SteamID64 (17 digits): Steam → **Account details**, shown near the top.
+3. Steam → your profile → **Edit Profile → Privacy Settings**: set **Game details** to Public.
+4. In Vercel add `STEAM_API_KEY` and `STEAM_ID`, then redeploy. Never commit the key.
+
+The list is worked out once a day.
+
+### Strava
+
+Type your totals into `lib/strava.ts`. Strava's API terms only allow your data to be shown back to you, not to visitors, and new developer access needs a paid subscription, so the site doesn't connect to it. Keep to totals: no maps, places or times.
 
 ## Running it on your machine
 

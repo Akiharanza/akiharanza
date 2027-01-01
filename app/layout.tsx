@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Menu } from "@/app/menu";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import { ThemeToggle } from "@/app/theme-toggle";
@@ -27,8 +26,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="md:pl-[290px]">
             <div className="border-b border-ink">
               <nav aria-label="Main" className="flex items-center gap-8 pt-2 text-[13px]">
-                <Menu label="Projects" links={site.projects} />
-                <Menu label="About" links={site.about} />
+                <Link href="/projects" className="py-3 hover:underline">
+                  Projects
+                </Link>
+                <Link href="/about" className="py-3 hover:underline">
+                  About
+                </Link>
                 <ThemeToggle />
               </nav>
               <div className="pt-16 pb-6 sm:pt-24">
